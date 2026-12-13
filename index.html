@@ -2,20 +2,65 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Simulador de Urna</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Urna Eletrônica</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="urna">
-        <div class="tela" id="tela">Digite seu voto: <span id="numero"></span></div>
-        <div class="teclado">
-            <button onclick="digitar('1')">1</button>
-            <button onclick="digitar('2')">2</button>
-            <button onclick="digitar('3')">3</button>
-            <button class="btn-corrige" onclick="corrigir()">CORRIGE</button>
-            <button class="btn-confirma" onclick="confirmar()">CONFIRMA</button>
+        <!-- Tela da Urna -->
+        <div class="tela" id="tela">
+            <div class="tela-topo">SEU VOTO PARA</div>
+            <div class="tela-cargo">PRESIDENTE</div>
+            <div class="tela-numeros" id="numeros">
+                <div class="quadrado pisca"></div>
+                <div class="quadrado"></div>
+            </div>
+            <div class="tela-info" id="info">
+                Digite o número do seu candidato
+            </div>
+            <div class="tela-rodape">
+                Aperte a tecla:<br>
+                <b>CONFIRMA</b> para CONFIRMAR este voto<br>
+                <b>CORRIGE</b> para REINICIAR este voto
+            </div>
+        </div>
+
+        <!-- Painel Lateral e Teclado -->
+        <div class="painel-direito">
+            <div class="cabecalho-justica">
+                <div class="brasao">⚖️</div>
+                <div class="texto-justica">JUSTIÇA<br>ELEITORAL</div>
+            </div>
+
+            <div class="teclado">
+                <div class="teclado-linha">
+                    <button class="btn-num" onclick="digitar('1')">1</button>
+                    <button class="btn-num" onclick="digitar('2')">2</button>
+                    <button class="btn-num" onclick="digitar('3')">3</button>
+                </div>
+                <div class="teclado-linha">
+                    <button class="btn-num" onclick="digitar('4')">4</button>
+                    <button class="btn-num" onclick="digitar('5')">5</button>
+                    <button class="btn-num" onclick="digitar('6')">6</button>
+                </div>
+                <div class="teclado-linha">
+                    <button class="btn-num" onclick="digitar('7')">7</button>
+                    <button class="btn-num" onclick="digitar('8')">8</button>
+                    <button class="btn-num" onclick="digitar('9')">9</button>
+                </div>
+                <div class="teclado-linha">
+                    <button class="btn-num" onclick="digitar('0')">0</button>
+                </div>
+                <div class="teclado-acoes">
+                    <button class="btn-acao btn-branco" onclick="votarBranco()">BRANCO</button>
+                    <button class="btn-acao btn-corrige" onclick="corrigir()">CORRIGE</button>
+                    <button class="btn-acao btn-confirma" onclick="confirmar()">CONFIRMA</button>
+                </div>
+            </div>
         </div>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>

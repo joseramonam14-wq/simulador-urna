@@ -1,0 +1,197 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #2b2b2b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.urna {
+    background-color: #dbd5c9;
+    padding: 30px;
+    display: flex;
+    gap: 30px;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.8);
+    border: 2px solid #b5afa4;
+}
+
+/* Tela */
+.tela {
+    width: 480px;
+    height: 350px;
+    background: linear-gradient(to right, #e8e8e8, #c1c1c1);
+    border: 3px solid #555;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.tela-topo {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tela-cargo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+.tela-numeros {
+    display: flex;
+    gap: 8px;
+    margin-left: 20px;
+}
+
+.quadrado {
+    width: 40px;
+    height: 50px;
+    border: 2px solid #000;
+    font-size: 36px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+}
+
+@keyframes piscar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+.pisca {
+    animation: piscar 1s infinite;
+}
+
+.tela-info {
+    font-size: 16px;
+    min-height: 60px;
+}
+
+.tela-rodape {
+    border-top: 2px solid #000;
+    padding-top: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.tela-fim {
+    font-size: 90px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    letter-spacing: 5px;
+}
+
+/* Painel Direito */
+.painel-direito {
+    width: 310px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecalho-justica {
+    background-color: #f4f4f4;
+    border: 2px solid #999;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.brasao {
+    font-size: 36px;
+}
+
+.texto-justica {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #222;
+    line-height: 1.1;
+}
+
+/* Teclado */
+.teclado {
+    background-color: #3a3a3a;
+    padding: 20px 15px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 10px #000;
+}
+
+.teclado-linha {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.btn-num {
+    width: 65px;
+    height: 45px;
+    background-color: #1c1c1c;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 #000;
+    cursor: pointer;
+    text-align: left;
+    padding-left: 12px;
+}
+
+.btn-num:active, .btn-acao:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #000;
+}
+
+.teclado-acoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 20px;
+    gap: 8px;
+}
+
+.btn-acao {
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #000;
+    color: #000;
+}
+
+.btn-branco {
+    background-color: #ffffff;
+    width: 82px;
+    height: 42px;
+}
+
+.btn-corrige {
+    background-color: #e67e22;
+    width: 82px;
+    height: 42px;
+}
+
+.btn-confirma {
+    background-color: #2ecc71;
+    width: 92px;
+    height: 52px;
+}
