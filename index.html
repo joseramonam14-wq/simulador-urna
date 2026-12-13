@@ -3,32 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Urna Eletrônica</title>
+    <title>Sistema Eleitoral - Simulador de Urna</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Cenário: Quarto Branco e Mesa de Madeira -->
-    <div class="cenario">
+
+    <!-- BOTÃO # NO CANTO SUPERIOR ESQUERDO -->
+    <button id="btn-hash" class="btn-hash" onclick="abrirModalCodigo()" title="Acesso Administrativo">#</button>
+
+    <!-- MODAL DE CÓDIGO DE ACESSO -->
+    <div id="modal-codigo" class="modal hidden">
+        <div class="modal-box">
+            <h3>Acesso Restrito</h3>
+            <p>Digite o código de autorização:</p>
+            <input type="password" id="input-codigo" placeholder="Código..." onkeydown="if(event.key==='Enter') verificarCodigo()">
+            <div class="modal-acoes">
+                <button class="btn-sec" onclick="fecharModalCodigo()">Cancelar</button>
+                <button class="btn-pri" onclick="verificarCodigo()">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAINEL DE ADMINISTRAÇÃO -->
+    <div id="painel-admin" class="modal hidden">
+        <div class="modal-box admin-box">
+            <div class="admin-topo">
+                <h2>Painel de Administração Eleitoral</h2>
+                <button class="btn-fechar" onclick="fecharAdmin()">✕</button>
+            </div>
+
+            <div class="admin-grid">
+                <!-- Coluna 1: Configuração e Controle da Votação -->
+                <div class="admin-card">
+                    <h3>1. Configurar Votação</h3>
+                    <label>Cargo / Vaga em Disputa:</label>
+                    <input type="text" id="cfg-cargo" placeholder="Ex: PRESIDENTE, DEPUTADO FEDERAL...">
+
+                    <label>Dígitos do Número (2 a 5):</label>
+                    <select id="cfg-digitos">
+                        <option value="2">2 dígitos (Ex: Presidente / Prefeito)</option>
+                        <option value="4">4 dígitos (Ex: Deputado Federal)</option>
+                        <option value="5">5 dígitos (Ex: Vereador)</option>
+                    </select>
+
+                    <label>Tempo Limite (em minutos - 0 = sem limite):</label>
+                    <input type="number" id="cfg-tempo" value="5" min="0">
+
+                    <button class="btn-pri w-100" onclick="criarVotacao()">Criar / Resetar Votação</button>
+
+                    <hr>
+                    <h3>2. Controle de Estado</h3>
+                    <p>Status atual: <strong id="admin-status-label">AGUARDANDO</strong></p>
+                    <div class="controles-estado">
+                        <button class="btn-verde" onclick="iniciarVotacaoAdmin()">▶ Iniciar</button>
+                        <button class="btn-amarelo" onclick="pausarVotacaoAdmin()">⏸ Pausar</button>
+                        <button class="btn-vermelho" onclick="fecharVotacaoAdmin()">⏹ Encerrar</button>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Cadastro e Lista de Candidatos -->
+                <div class="admin-card">
+                    <h3>3. Adicionar Candidato</h3>
+                    <div class="form-row">
+                        <input type="text" id="cand-numero" placeholder="Número (ex: 13)" maxlength="5">
+                        <input type="text" id="cand-nome" placeholder="Nome do Candidato">
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="cand-partido" placeholder="Partido (ex: ABC)">
+                        <input type="text" id="cand-chapa" placeholder="Chapa (opcional)">
+                    </div>
+                    <input type="text" id="cand-vice" placeholder="Nome do Vice (opcional)">
+                    
+                    <label>Foto do Candidato:</label>
+                    <input type="file" id="cand-foto" accept="image/*">
+
+                    <button class="btn-pri w-100" onclick="adicionarCandidato()">+ Adicionar Candidato</button>
+
+                    <hr>
+                    <h3>Candidatos Cadastrados</h3>
+                    <div id="lista-candidatos-admin" class="lista-cands"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA 1: LOBBY PRINCIPAL -->
+    <div id="view-lobby" class="view-lobby">
+        <div class="lobby-container">
+            <header class="lobby-header">
+                <img src="img/brasao.png" alt="Brasão" class="lobby-brasao" onerror="this.style.display='none'">
+                <h1>Tribunal Eleitoral — Portal de Votação</h1>
+                <p id="lobby-vaga-titulo">Nenhuma votação ativa no momento</p>
+            </header>
+
+            <!-- Estado: Aguardando ou Pausada -->
+            <div id="lobby-aguardando" class="lobby-card">
+                <h2 id="lobby-msg-status">Aguardando abertura da seção eleitoral...</h2>
+                <p>Assim que o administrador iniciar a votação, o acesso à cabina será liberado nesta tela.</p>
+            </div>
+
+            <!-- Estado: Votação Aberta -->
+            <div id="lobby-votando" class="lobby-card hidden">
+                <div class="timer-badge" id="lobby-timer">Tempo restante: --:--</div>
+                <h2>Votação em Andamento!</h2>
+                <div class="instrucoes-voto">
+                    <h3>Como votar:</h3>
+                    <ol>
+                        <li>Clique no botão <strong>Ir para Cabina de Votação</strong> abaixo.</li>
+                        <li>Digite o número do seu candidato no teclado da urna.</li>
+                        <li>Confira a foto, o nome e o partido na tela.</li>
+                        <li>Aperte a tecla verde <strong>CONFIRMA</strong> (ou <strong>CORRIGE</strong> para refazer).</li>
+                    </ol>
+                </div>
+                <button class="btn-entrar-urna" onclick="irParaUrna()">🗳️ Ir para Cabina de Votação</button>
+            </div>
+
+            <!-- Estado: Votação Encerrada (TV DE RESULTADOS) -->
+            <div id="lobby-tv" class="tv-container hidden">
+                <div class="tv-moldura">
+                    <div class="tv-tela">
+                        <div class="tv-header">
+                            <span class="tv-ao-vivo">● APURAÇÃO OFICIAL</span>
+                            <span id="tv-cargo-titulo">RESULTADO FINAL</span>
+                        </div>
+                        <div id="tv-resultados-lista" class="tv-lista"></div>
+                        <div class="tv-rodape" id="tv-resumo-votos">Total de votos: 0</div>
+                    </div>
+                    <div class="tv-marca">ELEIÇÕES TV</div>
+                </div>
+                <div class="tv-suporte"></div>
+                <div class="tv-base"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA 2: CABINA DE VOTAÇÃO (QUARTO BRANCO + MESA DE MADEIRA + URNA) -->
+    <div id="view-urna" class="cenario hidden">
+        <button class="btn-voltar-lobby" onclick="voltarParaLobby()">← Voltar ao Lobby</button>
+        <div class="timer-urna" id="urna-timer"></div>
+
         <div class="mesa-madeira">
-            <!-- Urna Eletrônica -->
             <div class="urna-wrapper">
                 <div class="urna-topo"></div>
                 <div class="urna-corpo">
                     <!-- Tela da Urna -->
                     <div class="tela-moldura">
-                        <div class="tela" id="tela">
-                            <div class="tela-inicial" id="tela-inicial" onclick="iniciarVotacao()">
-                                <img src="img/brasao.png" alt="Brasão da República" class="brasao-tela">
-                                <div class="texto-tela-inicial">JUSTIÇA ELEITORAL</div>
-                                <div class="aviso-clique">(Clique na tela ou em qualquer tecla para iniciar)</div>
-                            </div>
-                        </div>
+                        <div class="tela" id="tela"></div>
                     </div>
 
                     <!-- Painel Direito e Teclado -->
                     <div class="painel-direito">
                         <div class="cabecalho-justica">
-                            <img src="img/brasao.png" alt="Brasão" class="brasao-mini">
+                            <img src="img/brasao.png" alt="Brasão" class="brasao-mini" onerror="this.style.display='none'">
                             <div class="texto-justica">JUSTIÇA<br>ELEITORAL</div>
                         </div>
 
@@ -60,7 +186,6 @@
                     </div>
                 </div>
 
-                <!-- Base com as ranhuras da foto -->
                 <div class="urna-base">
                     <div class="ranhura"></div>
                     <div class="ranhura"></div>
