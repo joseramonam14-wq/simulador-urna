@@ -1,62 +1,145 @@
 * {
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
+    user-select: none;
 }
 
 body {
-    background-color: #2b2b2b;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Quarto Branco */
+.cenario {
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #ecebe6 65%, #d6d3cb 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+}
+
+/* Mesa de Madeira Marrom */
+.mesa-madeira {
+    width: 100%;
+    height: 36vh;
+    background: linear-gradient(180deg, #8b5a2b 0%, #6e421d 15%, #543012 100%);
+    border-top: 8px solid #9c6836;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
     display: flex;
     justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
+    align-items: flex-start;
+    position: relative;
 }
 
-.urna {
-    background-color: #dbd5c9;
-    padding: 30px;
+/* Textura sutil de veios da madeira */
+.mesa-madeira::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.04) 0px,
+        rgba(0, 0, 0, 0.04) 2px,
+        transparent 2px,
+        transparent 14px
+    );
+    pointer-events: none;
+}
+
+/* Estrutura da Urna apoiada na mesa */
+.urna-wrapper {
+    margin-top: -275px;
     display: flex;
-    gap: 30px;
-    border-radius: 8px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.8);
-    border: 2px solid #b5afa4;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 28px 22px rgba(25, 12, 2, 0.65));
+    z-index: 2;
 }
 
-/* Tela */
+/* Parte superior inclinada (efeito 3D da foto) */
+.urna-topo {
+    width: 790px;
+    height: 38px;
+    background: linear-gradient(180deg, #ffffff 0%, #ecebe4 100%);
+    clip-path: polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%);
+    border-bottom: 1px solid #d5d3ca;
+}
+
+/* Corpo Principal Off-White */
+.urna-corpo {
+    width: 790px;
+    background: linear-gradient(180deg, #f5f4ee 0%, #e5e3da 100%);
+    padding: 20px 32px 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 28px;
+    border-left: 2px solid #dcdad0;
+    border-right: 2px solid #cfcdc2;
+}
+
+/* Moldura e Tela */
+.tela-moldura {
+    background-color: #2b2b2b;
+    padding: 4px;
+    border-radius: 3px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
 .tela {
-    width: 480px;
-    height: 350px;
-    background: linear-gradient(to right, #e8e8e8, #c1c1c1);
-    border: 3px solid #555;
-    padding: 20px;
+    width: 440px;
+    height: 310px;
+    background: radial-gradient(circle, #f7f7f7 40%, #dcdcdc 100%);
+    padding: 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
 }
 
-.tela-topo {
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.tela-cargo {
-    font-size: 24px;
-    font-weight: bold;
-    margin-left: 20px;
-}
-
-.tela-numeros {
+/* Tela Inicial igual à foto */
+.tela-inicial {
+    height: 100%;
     display: flex;
-    gap: 8px;
-    margin-left: 20px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    text-align: center;
 }
+
+.brasao-tela {
+    width: 115px;
+    margin-bottom: 12px;
+}
+
+.texto-tela-inicial {
+    font-size: 20px;
+    font-weight: 900;
+    color: #1a1a1a;
+    letter-spacing: 0.5px;
+}
+
+.aviso-clique {
+    font-size: 11px;
+    color: #555;
+    margin-top: 15px;
+}
+
+/* Elementos internos da votação */
+.tela-topo { font-size: 13px; font-weight: bold; }
+.tela-cargo { font-size: 22px; font-weight: bold; margin-left: 15px; }
+.tela-numeros { display: flex; gap: 8px; margin-left: 15px; }
 
 .quadrado {
-    width: 40px;
-    height: 50px;
+    width: 38px;
+    height: 46px;
     border: 2px solid #000;
-    font-size: 36px;
+    font-size: 32px;
     font-weight: bold;
     display: flex;
     justify-content: center;
@@ -68,130 +151,131 @@ body {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.2; }
 }
+.pisca { animation: piscar 1s infinite; }
 
-.pisca {
-    animation: piscar 1s infinite;
-}
-
-.tela-info {
-    font-size: 16px;
-    min-height: 60px;
-}
-
-.tela-rodape {
-    border-top: 2px solid #000;
-    padding-top: 8px;
-    font-size: 13px;
-    line-height: 1.4;
-}
-
-.tela-fim {
-    font-size: 90px;
-    font-weight: bold;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    letter-spacing: 5px;
-}
+.tela-info { font-size: 15px; min-height: 55px; }
+.tela-rodape { border-top: 2px solid #000; padding-top: 6px; font-size: 12px; line-height: 1.35; }
+.tela-fim { font-size: 85px; font-weight: bold; display: flex; justify-content: center; align-items: center; height: 100%; }
 
 /* Painel Direito */
 .painel-direito {
-    width: 310px;
+    width: 265px;
     display: flex;
     flex-direction: column;
 }
 
 .cabecalho-justica {
-    background-color: #f4f4f4;
-    border: 2px solid #999;
-    padding: 10px;
+    background-color: #f3f2ec;
+    border: 1px solid #c5c3b8;
+    padding: 6px 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
-.brasao {
-    font-size: 36px;
+.brasao-mini {
+    width: 34px;
+    filter: grayscale(100%) contrast(120%);
 }
 
 .texto-justica {
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 17px;
+    font-weight: 800;
     text-align: center;
     color: #222;
     line-height: 1.1;
 }
 
-/* Teclado */
+/* Teclado Escuro */
 .teclado {
-    background-color: #3a3a3a;
-    padding: 20px 15px;
-    border-radius: 5px;
-    box-shadow: inset 0 0 10px #000;
+    background-color: #38393b;
+    padding: 16px 14px;
+    border-radius: 3px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.7), 0 2px 3px rgba(0,0,0,0.3);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .teclado-linha {
     display: flex;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 15px;
+    gap: 14px;
 }
 
 .btn-num {
-    width: 65px;
-    height: 45px;
-    background-color: #1c1c1c;
+    width: 60px;
+    height: 38px;
+    background: linear-gradient(180deg, #2d2e30 0%, #18191a 100%);
     color: #fff;
-    font-size: 22px;
+    font-size: 19px;
     font-weight: bold;
-    border: none;
-    border-radius: 4px;
-    box-shadow: 3px 3px 0 #000;
+    border: 1px solid #111;
+    border-radius: 3px;
+    box-shadow: 2px 3px 0 #0d0d0d;
     cursor: pointer;
-    text-align: left;
-    padding-left: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px 0 10px;
+}
+
+.braile {
+    font-size: 13px;
+    color: #999;
+    letter-spacing: -1px;
 }
 
 .btn-num:active, .btn-acao:active {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 #000;
+    box-shadow: 0 1px 0 #000;
 }
 
 .teclado-acoes {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-top: 20px;
-    gap: 8px;
+    margin-top: 8px;
+    gap: 6px;
 }
 
 .btn-acao {
-    border: none;
-    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.4);
+    border-radius: 3px;
     font-weight: bold;
-    font-size: 12px;
+    font-size: 10px;
     cursor: pointer;
-    box-shadow: 3px 3px 0 #000;
-    color: #000;
+    box-shadow: 2px 3px 0 #0d0d0d;
+    color: #111;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 6px;
 }
 
-.btn-branco {
-    background-color: #ffffff;
-    width: 82px;
-    height: 42px;
+.btn-branco { background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%); width: 72px; height: 36px; }
+.btn-corrige { background: linear-gradient(180deg, #f39c12 0%, #d35400 100%); width: 72px; height: 36px; }
+.btn-confirma { background: linear-gradient(180deg, #2ecc71 0%, #27ae60 100%); width: 82px; height: 45px; }
+
+/* Base com ranhuras igual à foto */
+.urna-base {
+    width: 794px;
+    height: 18px;
+    background: linear-gradient(180deg, #dcdad0 0%, #c5c3b8 100%);
+    border-radius: 0 0 4px 4px;
+    border-top: 2px solid #b5b3a8;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 0 25px;
 }
 
-.btn-corrige {
-    background-color: #e67e22;
-    width: 82px;
-    height: 42px;
-}
-
-.btn-confirma {
-    background-color: #2ecc71;
-    width: 92px;
-    height: 52px;
+.ranhura {
+    width: 14px;
+    height: 10px;
+    background-color: #4a4945;
+    border-radius: 2px 2px 0 0;
 }

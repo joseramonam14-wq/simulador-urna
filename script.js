@@ -1,6 +1,7 @@
 const somTecla = new Audio('sons/tecla.mp3');
 const somConfirma = new Audio('sons/confirma.mp3');
 
+let iniciou = false;
 let voto = '';
 let votoBranco = false;
 let finalizado = false;
@@ -10,6 +11,28 @@ function tocarTecla() {
     somTecla.play();
 }
 
+function iniciarVotacao() {
+    if (iniciou) return;
+    iniciou = true;
+    tocarTecla();
+    document.getElementById('tela').innerHTML = `
+        <div class="tela-topo">SEU VOTO PARA</div>
+        <div class="tela-cargo">PRESIDENTE</div>
+        <div class="tela-numeros" id="numeros">
+            <div class="quadrado pisca"></div>
+            <div class="quadrado"></div>
+        </div>
+        <div class="tela-info" id="info">
+            Digite o número do seu candidato
+        </div>
+        <div class="tela-rodape">
+            Aperte a tecla:<br>
+            <b>CONFIRMA</b> para CONFIRMAR este voto<br>
+            <b>CORRIGE</b> para REINICIAR este voto
+        </div>
+    `;
+}
+
 function atualizarTela() {
     const containerNumeros = document.getElementById('numeros');
     const info = document.getElementById('info');
@@ -17,7 +40,7 @@ function atualizarTela() {
 
     if (votoBranco) {
         containerNumeros.innerHTML = '';
-        info.innerHTML = '<h2 style="margin:10px 0;">VOTO EM BRANCO</h2>';
+        info.innerHTML = '<h2 style="margin:8px 0;">VOTO EM BRANCO</h2>';
         return;
     }
 
@@ -41,6 +64,10 @@ function atualizarTela() {
 }
 
 function digitar(num) {
+    if (!iniciou) {
+        iniciarVotacao();
+        return;
+    }
     if (finalizado || votoBranco || voto.length >= 2) return;
     tocarTecla();
     voto += num;
@@ -48,6 +75,10 @@ function digitar(num) {
 }
 
 function votarBranco() {
+    if (!iniciou) {
+        iniciarVotacao();
+        return;
+    }
     if (finalizado || voto.length > 0) return;
     tocarTecla();
     votoBranco = true;
@@ -55,7 +86,7 @@ function votarBranco() {
 }
 
 function corrigir() {
-    if (finalizado) return;
+    if (!iniciou || finalizado) return;
     tocarTecla();
     voto = '';
     votoBranco = false;
@@ -63,7 +94,7 @@ function corrigir() {
 }
 
 function confirmar() {
-    if (finalizado) return;
+    if (!iniciou || finalizado) return;
     if (voto.length === 2 || votoBranco) {
         somConfirma.play();
         finalizado = true;
