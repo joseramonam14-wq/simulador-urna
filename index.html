@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Urna</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="urna">
+        <div class="tela" id="tela">Digite seu voto: <span id="numero"></span></div>
+        <div class="teclado">
+            <button onclick="digitar('1')">1</button>
+            <button onclick="digitar('2')">2</button>
+            <button onclick="digitar('3')">3</button>
+            <button class="btn-corrige" onclick="corrigir()">CORRIGE</button>
+            <button class="btn-confirma" onclick="confirmar()">CONFIRMA</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
